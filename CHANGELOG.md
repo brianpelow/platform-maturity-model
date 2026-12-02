@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+_Last assessed: 2026-12-02_
+
 _Last assessed: 2026-12-01_
 
 _Last assessed: 2026-11-30_
