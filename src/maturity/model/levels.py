@@ -82,6 +82,7 @@ MATURITY_LEVELS: list[MaturityLevel] = [
             "Predictive alerting",
             "Developer NPS tracked",
             "Cost optimization automated",
+            "Every agent acts under its own scoped identity",
         ],
         key_outcomes=[
             "Elite DORA performance",
@@ -134,14 +135,26 @@ CAPABILITY_DOMAINS: list[CapabilityDomain] = [
     ),
     CapabilityDomain(
         name="Security",
-        description="Shift-left security, compliance, CVE management",
+        description="Shift-left security, compliance, CVE management, agent identity",
         weight=1.1,
         level_criteria={
-            1: ["Manual security reviews", "No SAST"],
+            1: [
+                "Manual security reviews",
+                "No SAST",
+                "Agents run on shared or personal credentials",
+            ],
             2: ["Basic SAST/SCA", "Vulnerability scanning"],
-            3: ["Security in CI", "Compliance automation"],
-            4: ["Policy as code", "Continuous compliance"],
-            5: ["Zero-trust automation", "Predictive security"],
+            3: [
+                "Security in CI",
+                "Compliance automation",
+                "Per-agent identity with short-lived credentials",
+            ],
+            4: ["Policy as code", "Continuous compliance", "Least agency: task-scoped tool grants"],
+            5: [
+                "Zero-trust automation",
+                "Predictive security",
+                "Consequential agent actions gated separately",
+            ],
         },
     ),
     CapabilityDomain(
@@ -170,14 +183,30 @@ CAPABILITY_DOMAINS: list[CapabilityDomain] = [
     ),
     CapabilityDomain(
         name="Governance",
-        description="Change management, audit trails, compliance",
+        description="Change management, audit trails, compliance, agent authority",
         weight=0.8,
         level_criteria={
             1: ["Manual change control", "No audit trail"],
-            2: ["Basic change process", "Some logging"],
-            3: ["Automated change evidence", "Compliance reports"],
-            4: ["Continuous compliance", "Audit automation"],
-            5: ["Real-time compliance", "Regulatory excellence"],
+            2: [
+                "Basic change process",
+                "Some logging",
+                "Agent actions attributed to a named owner",
+            ],
+            3: [
+                "Automated change evidence",
+                "Compliance reports",
+                "Agent runs traced, with the resolved model recorded",
+            ],
+            4: [
+                "Continuous compliance",
+                "Audit automation",
+                "Agent authority verified, not asserted",
+            ],
+            5: [
+                "Real-time compliance",
+                "Regulatory excellence",
+                "Controls tested against unverified-authority failures",
+            ],
         },
     ),
 ]

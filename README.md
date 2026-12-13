@@ -32,10 +32,10 @@ to boards and leadership teams with data-backed justification.
 
 - **Delivery** — CI/CD, deployment frequency, lead time
 - **Reliability** — SLOs, incident response, MTTR
-- **Security** — Shift-left, compliance automation, CVE management
+- **Security** — Shift-left, compliance automation, CVE management, agent identity and least agency
 - **Developer Experience** — Self-service, onboarding, tooling
 - **Observability** — Metrics, logging, tracing, alerting
-- **Governance** — Change management, audit trails, compliance
+- **Governance** — Change management, audit trails, compliance, verified agent authority and agent tracing
 
 ## Quick start
 
