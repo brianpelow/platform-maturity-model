@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+
 from pydantic import BaseModel, Field
 
 
@@ -15,7 +16,7 @@ class MaturityConfig(BaseModel):
     org: str = Field("", description="GitHub organization")
 
     @classmethod
-    def from_env(cls) -> "MaturityConfig":
+    def from_env(cls) -> MaturityConfig:
         return cls(
             openrouter_api_key=os.environ.get("OPENROUTER_API_KEY", ""),
             github_token=os.environ.get("GITHUB_TOKEN", ""),

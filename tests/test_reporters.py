@@ -1,24 +1,45 @@
 """Tests for reporters."""
 
-from maturity.model.evidence import MaturityAssessment, DomainAssessment
-from maturity.reporters.narrator import generate_roadmap
+from maturity.model.evidence import DomainAssessment, MaturityAssessment
 from maturity.reporters.markdown import generate_report
+from maturity.reporters.narrator import generate_roadmap
 
 
 def make_assessment(level: int = 2) -> MaturityAssessment:
     domains = [
-        DomainAssessment(domain="Delivery", assessed_level=level,
-            gaps=["Add golden path CI/CD"], strengths=["CI workflows present"]),
-        DomainAssessment(domain="Reliability", assessed_level=max(1, level-1),
-            gaps=["Define SLOs"], strengths=[]),
-        DomainAssessment(domain="Security", assessed_level=level,
-            gaps=["Add SAST scanning"], strengths=[]),
-        DomainAssessment(domain="Developer Experience", assessed_level=level,
-            gaps=["Add developer portal"], strengths=["CONTRIBUTING.md present"]),
-        DomainAssessment(domain="Observability", assessed_level=max(1, level-1),
-            gaps=["Add distributed tracing"], strengths=[]),
-        DomainAssessment(domain="Governance", assessed_level=level,
-            gaps=["Automate compliance evidence"], strengths=["CODEOWNERS defined"]),
+        DomainAssessment(
+            domain="Delivery",
+            assessed_level=level,
+            gaps=["Add golden path CI/CD"],
+            strengths=["CI workflows present"],
+        ),
+        DomainAssessment(
+            domain="Reliability",
+            assessed_level=max(1, level - 1),
+            gaps=["Define SLOs"],
+            strengths=[],
+        ),
+        DomainAssessment(
+            domain="Security", assessed_level=level, gaps=["Add SAST scanning"], strengths=[]
+        ),
+        DomainAssessment(
+            domain="Developer Experience",
+            assessed_level=level,
+            gaps=["Add developer portal"],
+            strengths=["CONTRIBUTING.md present"],
+        ),
+        DomainAssessment(
+            domain="Observability",
+            assessed_level=max(1, level - 1),
+            gaps=["Add distributed tracing"],
+            strengths=[],
+        ),
+        DomainAssessment(
+            domain="Governance",
+            assessed_level=level,
+            gaps=["Automate compliance evidence"],
+            strengths=["CODEOWNERS defined"],
+        ),
     ]
     return MaturityAssessment(
         org="test-org",

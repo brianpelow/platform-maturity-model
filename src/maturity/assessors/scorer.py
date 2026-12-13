@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from maturity.model.evidence import DomainAssessment, MaturityAssessment
 from maturity.model.levels import CAPABILITY_DOMAINS
 
@@ -34,7 +35,7 @@ def compute_assessment(
 
     return MaturityAssessment(
         org=org,
-        assessed_at=datetime.now(timezone.utc).isoformat(),
+        assessed_at=datetime.now(UTC).isoformat(),
         industry=industry,
         overall_level=overall_level,
         overall_score=round(overall_score, 2),

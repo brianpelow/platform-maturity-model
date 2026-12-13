@@ -3,18 +3,25 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 from maturity.model.evidence import MaturityAssessment
 
 
 def generate_report(assessment: MaturityAssessment) -> str:
     """Generate a full markdown maturity report."""
     domain_rows = "\n".join(
-        f"| {d.domain} | {d.assessed_level}/5 | {d.confidence} | {', '.join(d.strengths[:2]) or '-'} |"
+        (
+            f"| {d.domain} | {d.assessed_level}/5 | {d.confidence} | "
+            f"{', '.join(d.strengths[:2]) or '-'} |"
+        )
         for d in assessment.domains
     )
     gaps_list = "\n".join(f"- {g}" for g in assessment.critical_gaps) or "- None identified"
     strengths_list = "\n".join(f"- {s}" for s in assessment.top_strengths) or "- None identified"
-    roadmap_list = "\n".join(f"{i+1}. {r}" for i, r in enumerate(assessment.roadmap)) or "- No roadmap generated"
+    roadmap_list = (
+        "\n".join(f"{i + 1}. {r}" for i, r in enumerate(assessment.roadmap))
+        or "- No roadmap generated"
+    )
 
     return f"""# Platform Engineering Maturity Report
 

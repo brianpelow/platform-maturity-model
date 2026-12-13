@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -13,9 +13,9 @@ REPO_ROOT = Path(__file__).parent.parent
 
 
 def self_assess() -> None:
-    from maturity.core.config import MaturityConfig
     from maturity.assessors.repo import assess_from_repos
     from maturity.assessors.scorer import compute_assessment
+    from maturity.core.config import MaturityConfig
     from maturity.reporters.narrator import generate_roadmap
 
     config = MaturityConfig()
@@ -25,15 +25,22 @@ def self_assess() -> None:
 
     out = REPO_ROOT / "docs" / "self-assessment.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps({
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "date": date.today().isoformat(),
-        "overall_level": assessment.overall_level,
-        "overall_score": assessment.overall_score,
-        "level_name": assessment.level_name,
-        "domains": [{"domain": d.domain, "level": d.assessed_level} for d in assessment.domains],
-        "roadmap": assessment.roadmap[:5],
-    }, indent=2))
+    out.write_text(
+        json.dumps(
+            {
+                "generated_at": datetime.now(UTC).isoformat(),
+                "date": date.today().isoformat(),
+                "overall_level": assessment.overall_level,
+                "overall_score": assessment.overall_score,
+                "level_name": assessment.level_name,
+                "domains": [
+                    {"domain": d.domain, "level": d.assessed_level} for d in assessment.domains
+                ],
+                "roadmap": assessment.roadmap[:5],
+            },
+            indent=2,
+        )
+    )
     print(f"[agent] Self-assessment: Level {assessment.overall_level}/5 ({assessment.level_name})")
 
 
@@ -44,7 +51,9 @@ def refresh_changelog() -> None:
     today = date.today().isoformat()
     content = changelog.read_text()
     if today not in content:
-        content = content.replace("## [Unreleased]", f"## [Unreleased]\n\n_Last assessed: {today}_", 1)
+        content = content.replace(
+            "## [Unreleased]", f"## [Unreleased]\n\n_Last assessed: {today}_", 1
+        )
         changelog.write_text(content)
     print("[agent] Refreshed CHANGELOG timestamp")
 
