@@ -2,6 +2,7 @@
 
 import tempfile
 from pathlib import Path
+
 from maturity.assessors.repo import assess_from_repos
 from maturity.assessors.scorer import compute_assessment
 
@@ -20,7 +21,8 @@ def test_assess_well_structured_repo() -> None:
         (path / ".github" / "workflows").mkdir(parents=True)
         (path / ".github" / "workflows" / "ci.yml").write_text("name: CI\n")
         (path / ".github" / "workflows" / "nightly-agent.yml").write_text(
-            "name: Nightly\non:\n  schedule:\n    - cron: '0 2 * * *'\njobs:\n  agent:\n    runs-on: ubuntu-latest\n"
+            "name: Nightly\non:\n  schedule:\n    - cron: '0 2 * * *'\njobs:\n  agent:\n    "
+            "runs-on: ubuntu-latest\n"
         )
         (path / ".github" / "CODEOWNERS").write_text("* @owner\n")
         (path / "CONTRIBUTING.md").write_text("# Contributing")

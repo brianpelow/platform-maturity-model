@@ -3,16 +3,17 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 import typer
 from rich.console import Console
-from rich.table import Table
 from rich.panel import Panel
+from rich.table import Table
 
-from maturity.core.config import MaturityConfig
 from maturity.assessors.repo import assess_from_repos
 from maturity.assessors.scorer import compute_assessment
-from maturity.reporters.narrator import generate_narrative, generate_roadmap
+from maturity.core.config import MaturityConfig
 from maturity.reporters.markdown import generate_report, save_report
+from maturity.reporters.narrator import generate_narrative, generate_roadmap
 
 app = typer.Typer(name="platform-maturity", help="Platform engineering maturity assessment.")
 console = Console()
@@ -27,7 +28,11 @@ def assess(
     """Assess platform engineering maturity from repositories."""
     config = MaturityConfig.from_env()
     base = Path(repo_dir)
-    repos = [d for d in base.iterdir() if d.is_dir() and not d.name.startswith(".")] if base.is_dir() else [base]
+    repos = (
+        [d for d in base.iterdir() if d.is_dir() and not d.name.startswith(".")]
+        if base.is_dir()
+        else [base]
+    )
 
     console.print(f"[dim]Scanning {len(repos)} repositories...[/dim]")
     domain_assessments = assess_from_repos(repos)
@@ -38,13 +43,16 @@ def assess(
     level_colors = {1: "red", 2: "orange3", 3: "yellow", 4: "cyan", 5: "green"}
     color = level_colors.get(assessment.overall_level, "white")
 
-    console.print(Panel.fit(
-        f"Overall level: [{color}]{assessment.overall_level}/5 — {assessment.level_name}[/{color}]\n"
-        f"Score: [bold]{assessment.overall_score:.2f}/5.0[/bold]\n"
-        f"Repos scanned: {len(repos)}",
-        title="Platform Maturity Assessment",
-        border_style="blue",
-    ))
+    console.print(
+        Panel.fit(
+            f"Overall level: [{color}]{assessment.overall_level}/5 — "
+            f"{assessment.level_name}[/{color}]\n"
+            f"Score: [bold]{assessment.overall_score:.2f}/5.0[/bold]\n"
+            f"Repos scanned: {len(repos)}",
+            title="Platform Maturity Assessment",
+            border_style="blue",
+        )
+    )
 
     table = Table(border_style="dim")
     table.add_column("Domain", style="bold")
@@ -78,14 +86,20 @@ def roadmap(
     """Generate a prioritized roadmap to the next maturity level."""
     config = MaturityConfig.from_env()
     base = Path(repo_dir)
-    repos = [d for d in base.iterdir() if d.is_dir() and not d.name.startswith(".")] if base.is_dir() else [base]
+    repos = (
+        [d for d in base.iterdir() if d.is_dir() and not d.name.startswith(".")]
+        if base.is_dir()
+        else [base]
+    )
 
     domain_assessments = assess_from_repos(repos)
     assessment = compute_assessment(base.name, domain_assessments, config.industry)
     items = generate_roadmap(assessment, target_level)
 
     target = target_level or min(5, assessment.overall_level + 1)
-    console.print(f"\n[bold]Roadmap to Level {target}[/bold] (from Level {assessment.overall_level})\n")
+    console.print(
+        f"\n[bold]Roadmap to Level {target}[/bold] (from Level {assessment.overall_level})\n"
+    )
     for i, item in enumerate(items, 1):
         console.print(f"  {i}. [dim]{item}[/dim]")
     console.print()

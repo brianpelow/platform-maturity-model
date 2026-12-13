@@ -1,15 +1,15 @@
 """Tests for maturity level definitions."""
 
-from maturity.model.levels import MATURITY_LEVELS, CAPABILITY_DOMAINS, get_level, get_domain
+from maturity.model.levels import CAPABILITY_DOMAINS, MATURITY_LEVELS, get_domain, get_level
 
 
 def test_five_maturity_levels() -> None:
     assert len(MATURITY_LEVELS) == 5
-    assert [l.level for l in MATURITY_LEVELS] == [1, 2, 3, 4, 5]
+    assert [lvl.level for lvl in MATURITY_LEVELS] == [1, 2, 3, 4, 5]
 
 
 def test_level_names() -> None:
-    names = {l.level: l.name for l in MATURITY_LEVELS}
+    names = {lvl.level: lvl.name for lvl in MATURITY_LEVELS}
     assert names[1] == "Initial"
     assert names[3] == "Defined"
     assert names[5] == "Optimizing"
