@@ -40,7 +40,7 @@ to boards and leadership teams with data-backed justification.
 ## Quick start
 
 ```bash
-pip install platform-maturity-model
+pip install git+https://github.com/brianpelow/platform-maturity-model
 
 platform-maturity assess --repo-dir ./my-services
 platform-maturity report --format markdown
