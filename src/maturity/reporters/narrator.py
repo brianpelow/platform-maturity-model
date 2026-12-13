@@ -47,7 +47,7 @@ Write for a CTO/board audience. Be specific about {config.industry} implications
 Be honest, data-driven, and actionable."""
 
         message = client.chat.completions.create(
-            model="meta-llama/llama-3.1-8b-instruct:free",
+            model="openrouter/free",
             max_tokens=700,
             messages=[{"role": "user", "content": prompt}],
         )
