@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## 2026-12-30
+
+### Fixed
+- A level could be reached without the levels below it.
+- Removed a "40%/60%" improvement claim that had no source.
+
+### Added
+- First architecture decision record: levels are cumulative.
+- Security policy.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+- The dependency lock file is committed, checked in CI and refreshed.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added

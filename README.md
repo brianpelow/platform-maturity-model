@@ -43,9 +43,15 @@ to boards and leadership teams with data-backed justification.
 pip install git+https://github.com/brianpelow/platform-maturity-model
 
 platform-maturity assess --repo-dir ./my-services
-platform-maturity report --format markdown
+platform-maturity assess --repo-dir ./my-services --output report.md
 platform-maturity roadmap --target-level 4
 ```
+
+## What the assessment can and cannot see
+
+`assess` reads files in your repositories: CI workflows, tests, CODEOWNERS, changelogs, ADRs, and keywords in READMEs. That is enough to start a conversation and not enough to certify a level. It has no check for Observability, so that domain stays at Level 1 with confidence `none` until you assess it by hand. A level counts only when the checks below it also pass.
+
+Point `--repo-dir` at one repository or at a folder of repositories.
 
 ## Contributing
 
