@@ -166,7 +166,7 @@ CAPABILITY_DOMAINS: list[CapabilityDomain] = [
             2: ["Basic docs", "Some templates"],
             3: ["Developer portal", "Golden paths"],
             4: ["NPS tracked", "Friction eliminated"],
-            5: ["AI pair programming", "10x developer productivity"],
+            5: ["AI pair programming", "Productivity gains measured, not assumed"],
         },
     ),
     CapabilityDomain(

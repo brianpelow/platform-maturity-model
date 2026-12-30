@@ -1,3 +1,5 @@
-# Architecture Decision Records
+# Architecture decision records
 
-This directory contains ADRs for platform-maturity-model.
+| Record | Decision |
+|--------|----------|
+| [0001](./0001-levels-are-cumulative.md) | Levels are cumulative |

@@ -29,9 +29,9 @@ def assess(
     config = MaturityConfig.from_env()
     base = Path(repo_dir)
     repos = (
-        [d for d in base.iterdir() if d.is_dir() and not d.name.startswith(".")]
-        if base.is_dir()
-        else [base]
+        [base]
+        if (base / ".git").exists() or not base.is_dir()
+        else sorted(d for d in base.iterdir() if d.is_dir() and not d.name.startswith("."))
     )
 
     console.print(f"[dim]Scanning {len(repos)} repositories...[/dim]")

@@ -51,7 +51,7 @@ Be honest, data-driven, and actionable."""
             max_tokens=700,
             messages=[{"role": "user", "content": prompt}],
         )
-        return message.choices[0].message.content
+        return message.choices[0].message.content or _template_narrative(assessment)
     except Exception:
         return _template_narrative(assessment)
 
@@ -97,10 +97,7 @@ targeting Level {min(5, assessment.overall_level + 1)} ({
             min(5, assessment.overall_level + 1), "Optimizing"
         )
     }) within the next 2-3 quarters.
-In {assessment.industry}, moving from Level {assessment.overall_level} to {
-        min(5, assessment.overall_level + 1)
-    }
-typically reduces incident MTTR by 40% and deployment lead time by 60%.
+Measure incident recovery time and lead time before and after, so the investment can be judged on results.
 """
 
 

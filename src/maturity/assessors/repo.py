@@ -26,7 +26,7 @@ def assess_from_repos(repo_dirs: list[Path]) -> list[DomainAssessment]:
                 evidence=domain_evidence,
                 strengths=strengths,
                 gaps=gaps,
-                confidence="medium",
+                confidence="medium" if domain_evidence else "none",
             )
         )
 
@@ -155,7 +155,7 @@ def _check_nightly_agents(repo_dirs: list[Path]) -> bool:
     for repo in repo_dirs:
         wf_dir = repo / ".github" / "workflows"
         if wf_dir.exists():
-            for wf in wf_dir.glob("*.yml"):
+            for wf in wf_dir.glob("*.y*ml"):
                 content = wf.read_text(errors="ignore")
                 if "cron" in content and "agent" in content.lower():
                     return True
@@ -199,10 +199,13 @@ def _determine_level(evidence: list[EvidenceItem]) -> int:
         if e.found:
             found_by_level[e.level] = found_by_level.get(e.level, 0) + 1
 
-    for level in [4, 3, 2]:
-        if found_by_level.get(level, 0) >= 1:
-            return level
-    return 1
+    # A level counts only if every lower level that has a check also passed.
+    level = 1
+    for candidate in sorted({e.level for e in evidence}):
+        if not found_by_level.get(candidate):
+            break
+        level = candidate
+    return level
 
 
 def _identify_gaps(domain: str, current_level: int) -> list[str]:
